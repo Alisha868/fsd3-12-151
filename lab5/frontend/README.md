@@ -22,5 +22,11 @@ npm create vite@latest
 
 
  useState will return two things 
- 1. variable , a function(the function can be used to update variables value)8
+ 1. variable 
+ 2. a function(the function can be used to update variables value)8
  it is a function that is available in react and it takes default value of variables
+
+# useState
+ It is a function of react package that will manage page state. State means update on page(html of anything like button click,validation error, variable value change,etc).
+ 1. a variable 
+ 2. function

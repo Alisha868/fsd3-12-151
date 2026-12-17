@@ -32,13 +32,9 @@ const Book = () => {
 };
 
 function App() {
-  return (
-    <>
-      <h1>Welcome to React</h1>
-      <User />
-      <Book />
-    </>
-  );
-}
+  const [isLogin,setLogin] = useState(false);
+  // if else by terniary operator
 
-export default App;
+  return isLogin ? <Home setLogin={setLogin}/>:<Login setLogin={setLogin}/>;
+
+ 
