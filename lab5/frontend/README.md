@@ -31,4 +31,5 @@ npm create vite@latest
  1. a variable 
  2. function
 
- 
+ # useEffect
+ It is a function in react package that wiil automatically some codes after page load. It also contain a dependency array that will also tell how many times use effect will execute if it is blank then it execute only once.
