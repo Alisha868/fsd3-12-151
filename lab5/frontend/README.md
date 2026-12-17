@@ -30,3 +30,5 @@ npm create vite@latest
  It is a function of react package that will manage page state. State means update on page(html of anything like button click,validation error, variable value change,etc).
  1. a variable 
  2. function
+
+ 
