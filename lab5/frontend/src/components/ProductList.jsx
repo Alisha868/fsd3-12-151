@@ -1,30 +1,37 @@
-import { useState,useEffect } from "react";
+
+import { useState, useEffect } from "react";
+import Product from "./Product";
 
 const ProductList = () => {
   const [products, setProducts] = useState([]);
 
-  useEffect(()=>{
+  useEffect(() => {
     const fetchProducts = async () => {
       const resp = await fetch("https://dummyjson.com/products");
-      if (!resp.ok) {
-        throw new Error("products not able to fetch");
-      }
       const data = await resp.json();
-      console.log(data.products);
       setProducts(data.products);
     };
-    fetchProducts();
-  },[]);
 
-  
+    fetchProducts();
+  }, []);
 
   return (
-    <>
-      <h1>Total {products.length} products found</h1>
-      {
-        products.map((item)=>(<Product {...item}/>))
-      }
-    </>
+    <div className="bg-gray-100 min-h-screen p-6">
+
+      <h1 className="text-3xl font-bold text-center mb-8">
+        Total {products.length} Products Found
+      </h1>
+
+      <div className="flex flex-row flex-wrap gap-6 justify-center">
+        {products.map((item) => (
+          <div key={item.id} className="w-72">
+            <Product {...item} />
+          </div>
+        ))}
+      </div>
+
+    </div>
   );
 };
+
 export default ProductList;
