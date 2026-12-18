@@ -1,4 +1,3 @@
-
 import { useFormStatus } from "react-dom";
 
 const SubmitButton = () => {
@@ -8,11 +7,10 @@ const SubmitButton = () => {
     <button
       type="submit"
       disabled={pending}
-      className="w-full rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white shadow-md transition duration-300 hover:bg-blue-700 hover:shadow-lg active:scale-95 disabled:cursor-not-allowed disabled:bg-blue-400"
+      className="mt-2 w-full rounded-lg bg-blue-600 py-2 font-semibold text-white transition duration-200 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
     >
-      {pending ? "Registering..." : "Create Account"}
+      {pending ? "Logging in..." : "Login"}
     </button>
   );
 };
-
 export default SubmitButton;

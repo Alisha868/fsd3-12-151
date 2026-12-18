@@ -1,4 +1,3 @@
-
 import { useActionState, useEffect, useState } from "react";
 import SubmitButton from "../components/SubmitButton";
 
@@ -17,6 +16,7 @@ const initialFormData = {
   terms: false,
 };
 
+// Form Action
 const registerUser = async (previousState, formData) => {
   const fullName = formData.get("fullName")?.toString().trim() || "";
   const email = formData.get("email")?.toString().trim() || "";
@@ -27,32 +27,39 @@ const registerUser = async (previousState, formData) => {
 
   const errors = {};
 
+  // Full Name validation
   if (fullName.length < 3) {
     errors.fullName = "Name must contain at least 3 characters";
   }
 
+  // Email validation
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!emailRegex.test(email)) {
     errors.email = "Please enter a valid email address";
   }
 
+  // Phone validation
   if (!/^\d{10}$/.test(phone)) {
     errors.phone = "Phone number must contain exactly 10 digits";
   }
 
+  // Password validation
   if (password.length < 8) {
     errors.password = "Password must contain at least 8 characters";
   }
 
+  // Confirm Password validation
   if (password !== confirmPassword) {
     errors.confirmPassword = "Passwords do not match";
   }
 
+  // Terms validation
   if (!terms) {
     errors.terms = "Please accept the terms and conditions";
   }
 
+  // Return validation errors
   if (Object.keys(errors).length > 0) {
     return {
       success: false,
@@ -61,8 +68,10 @@ const registerUser = async (previousState, formData) => {
     };
   }
 
+  // Simulate backend registration API
   await new Promise((resolve) => setTimeout(resolve, 2000));
 
+  // Successful registration response
   return {
     success: true,
     message: `Welcome ${fullName}! Your registration was successful.`,
@@ -71,13 +80,16 @@ const registerUser = async (previousState, formData) => {
 };
 
 const Registration = () => {
+  // Controlled form fields to preserve values
   const [formData, setFormData] = useState(initialFormData);
 
+  // React 19 useActionState
   const [state, formAction, isPending] = useActionState(
     registerUser,
-    initialState
+    initialState,
   );
 
+  // Handle input changes
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
 
@@ -87,6 +99,7 @@ const Registration = () => {
     }));
   };
 
+  // Clear fields after successful registration
   useEffect(() => {
     if (state.success) {
       setFormData(initialFormData);
@@ -94,41 +107,33 @@ const Registration = () => {
   }, [state]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-100 via-indigo-50 to-purple-100 flex items-center justify-center px-4 py-10">
+    <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4 py-10">
+      <div className="w-full max-w-lg rounded-xl bg-white p-8 shadow-lg">
+        <h1 className="mb-2 text-center text-3xl font-bold text-gray-800">
+          Create Account
+        </h1>
 
-      <div className="w-full max-w-lg rounded-2xl bg-white p-6 sm:p-8 shadow-2xl border border-gray-100">
+        <p className="mb-7 text-center text-gray-500">
+          Register to get started
+        </p>
 
-        <div className="text-center mb-8">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 text-3xl">
-            👤
-          </div>
-
-          <h1 className="text-3xl font-extrabold text-gray-800">
-            Create Account
-          </h1>
-
-          <p className="mt-2 text-sm text-gray-500">
-            Register to get started
-          </p>
-        </div>
-
+        {/* Success / Error Message */}
         {state.message && (
           <div
-            className={`mb-5 rounded-lg p-4 text-sm font-medium ${
+            className={`mb-5 rounded-lg p-3 text-sm ${
               state.success
-                ? "bg-green-100 text-green-700 border border-green-200"
-                : "bg-red-100 text-red-700 border border-red-200"
+                ? "bg-green-100 text-green-700"
+                : "bg-red-100 text-red-700"
             }`}
           >
             {state.message}
           </div>
         )}
 
-        <form action={formAction} className="space-y-5">
-
+        <form action={formAction} className="space-y-4">
           {/* Full Name */}
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label className="text-left mb-1 block text-sm font-medium text-gray-700">
               Full Name
             </label>
 
@@ -138,7 +143,7 @@ const Registration = () => {
               value={formData.fullName}
               onChange={handleChange}
               placeholder="Enter your full name"
-              className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-gray-800 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-200"
+              className="w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none focus:border-blue-500"
             />
 
             {state.errors.fullName && (
@@ -150,7 +155,7 @@ const Registration = () => {
 
           {/* Email */}
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label className="text-left mb-1 block text-sm font-medium text-gray-700">
               Email Address
             </label>
 
@@ -160,19 +165,17 @@ const Registration = () => {
               value={formData.email}
               onChange={handleChange}
               placeholder="Enter your email"
-              className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-200"
+              className="w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none focus:border-blue-500"
             />
 
             {state.errors.email && (
-              <p className="mt-1 text-sm text-red-500">
-                {state.errors.email}
-              </p>
+              <p className="mt-1 text-sm text-red-500">{state.errors.email}</p>
             )}
           </div>
 
           {/* Phone */}
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label className="text-left mb-1 block text-sm font-medium text-gray-700">
               Phone Number
             </label>
 
@@ -182,19 +185,17 @@ const Registration = () => {
               value={formData.phone}
               onChange={handleChange}
               placeholder="10 digit phone number"
-              className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-200"
+              className="w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none focus:border-blue-500"
             />
 
             {state.errors.phone && (
-              <p className="mt-1 text-sm text-red-500">
-                {state.errors.phone}
-              </p>
+              <p className="mt-1 text-sm text-red-500">{state.errors.phone}</p>
             )}
           </div>
 
           {/* Password */}
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label className="text-left mb-1 block text-sm font-medium text-gray-700">
               Password
             </label>
 
@@ -204,7 +205,7 @@ const Registration = () => {
               value={formData.password}
               onChange={handleChange}
               placeholder="Minimum 8 characters"
-              className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-200"
+              className="w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none focus:border-blue-500"
             />
 
             {state.errors.password && (
@@ -216,7 +217,7 @@ const Registration = () => {
 
           {/* Confirm Password */}
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label className="text-left mb-1 block text-sm font-medium text-gray-700">
               Confirm Password
             </label>
 
@@ -226,7 +227,7 @@ const Registration = () => {
               value={formData.confirmPassword}
               onChange={handleChange}
               placeholder="Re-enter your password"
-              className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-200"
+              className="w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none focus:border-blue-500"
             />
 
             {state.errors.confirmPassword && (
@@ -236,36 +237,27 @@ const Registration = () => {
             )}
           </div>
 
-          {/* Terms */}
+          {/* Terms and Conditions */}
           <div>
-            <label className="flex items-center gap-3 text-sm text-gray-600 cursor-pointer">
+            <label className="flex items-center gap-2 text-sm text-gray-600">
               <input
                 type="checkbox"
                 name="terms"
                 checked={formData.terms}
                 onChange={handleChange}
-                className="h-4 w-4 accent-blue-600 cursor-pointer"
+                className="h-4 w-4"
               />
-
               I accept the Terms and Conditions
             </label>
 
             {state.errors.terms && (
-              <p className="mt-1 text-sm text-red-500">
-                {state.errors.terms}
-              </p>
+              <p className="mt-1 text-sm text-red-500">{state.errors.terms}</p>
             )}
           </div>
 
           {/* Submit Button */}
           <SubmitButton />
-
         </form>
-
-        <p className="mt-6 text-center text-xs text-gray-400">
-          © 2026 Registration Form. All rights reserved.
-        </p>
-
       </div>
     </div>
   );
